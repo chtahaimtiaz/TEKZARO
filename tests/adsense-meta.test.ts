@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it, expect, vi } from "vitest";
 
 // next/font/google is a build-time transform and throws when imported
@@ -27,5 +29,10 @@ describe("AdSense site verification", () => {
     expect((metadata.title as { template?: string })?.template).toContain("TEKZARO");
     expect(metadata.openGraph).toBeTruthy();
     expect(metadata.twitter).toBeTruthy();
+  });
+
+  it("keeps public/ads.txt synced with the same publisher ID", () => {
+    const adsTxt = readFileSync(resolve(process.cwd(), "public/ads.txt"), "utf8").trim();
+    expect(adsTxt).toBe("google.com, pub-5157278574737904, DIRECT, f08c47fec0942fa0");
   });
 });
