@@ -19,7 +19,7 @@ const { metadata } = await import("../app/layout");
 describe("AdSense site verification", () => {
   it("declares the publisher account in root metadata", () => {
     const other = metadata.other as Record<string, string> | undefined;
-    expect(other?.["google-adsense-account"]).toBe("ca-pub-5157278574737904");
+    expect(other?.["google-adsense-account"]).toBe("ca-pub-1824611512521520");
   });
 
   it("keeps the existing metadata intact alongside it", () => {
@@ -33,6 +33,6 @@ describe("AdSense site verification", () => {
 
   it("keeps public/ads.txt synced with the same publisher ID", () => {
     const adsTxt = readFileSync(resolve(process.cwd(), "public/ads.txt"), "utf8").trim();
-    expect(adsTxt).toBe("google.com, pub-5157278574737904, DIRECT, f08c47fec0942fa0");
+    expect(adsTxt).toBe("google.com, pub-1824611512521520, DIRECT, f08c47fec0942fa0");
   });
 });
