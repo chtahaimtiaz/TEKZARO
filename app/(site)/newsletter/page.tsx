@@ -37,10 +37,6 @@ export default async function NewsletterPage({
           <li><strong className="text-ink">Regional</strong> — South Asia and Gulf developments that affect Pakistan&apos;s technology sector.</li>
           <li><strong className="text-ink">Global</strong> — major world technology news, with a Pakistan angle noted where one genuinely exists.</li>
         </ol>
-        <p className="text-sm text-ink-muted">
-          Delivery requires an email provider to be configured (see admin settings). Subscriptions
-          are captured now so no signups are lost once sending goes live.
-        </p>
       </div>
     </div>
   );
